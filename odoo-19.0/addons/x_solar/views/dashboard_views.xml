@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- Dashboard action - Moliyaviy Holatni ochadi -->
     <record id="action_xsolar_financial_dashboard" model="ir.actions.act_window">
         <field name="name">X-Solar Dashboard</field>
         <field name="res_model">x_solar.company.financial</field>

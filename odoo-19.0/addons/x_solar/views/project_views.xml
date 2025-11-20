@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- X-Solar Project List View -->
     <record id="view_xsolar_project_tree" model="ir.ui.view">
         <field name="name">x_solar.project.tree</field>
         <field name="model">x_solar.project</field>
@@ -25,7 +24,6 @@
         </field>
     </record>
     
-    <!-- X-Solar Project Form View -->
     <record id="view_xsolar_project_form" model="ir.ui.view">
         <field name="name">x_solar.project.form</field>
         <field name="model">x_solar.project</field>
@@ -109,7 +107,6 @@
                                 </group>
                             </group>
                             
-                            <!-- Moliyaviy ko'rsatkichlar -->
                             <div class="row mt16">
                                 <div class="col-lg-12">
                                     <h4>Moliyaviy ko'rsatkichlar</h4>
@@ -169,7 +166,6 @@
         </field>
     </record>
     
-    <!-- X-Solar Task List View -->
     <record id="view_xsolar_task_tree" model="ir.ui.view">
         <field name="name">x_solar.task.tree</field>
         <field name="model">x_solar.task</field>
@@ -188,7 +184,6 @@
         </field>
     </record>
     
-    <!-- X-Solar Task Form View -->
     <record id="view_xsolar_task_form" model="ir.ui.view">
         <field name="name">x_solar.task.form</field>
         <field name="model">x_solar.task</field>
@@ -244,7 +239,6 @@
         </field>
     </record>
     
-    <!-- Actions -->
     <record id="action_xsolar_project" model="ir.actions.act_window">
         <field name="name">Loyihalar</field>
         <field name="res_model">x_solar.project</field>

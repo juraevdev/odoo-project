@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- Project Profit Report -->
     <record id="action_report_project_profit" model="ir.actions.report">
         <field name="name">Loyiha Foyda Hisoboti</field>
         <field name="model">x_solar.project</field>
@@ -12,7 +11,6 @@
         <field name="binding_type">report</field>
     </record>
     
-    <!-- Report Template -->
     <template id="report_project_profit">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="project">
@@ -87,7 +85,6 @@
                             </tbody>
                         </table>
                         
-                        <!-- Mahsulotlar ro'yxati -->
                         <t t-if="project.sale_order_id">
                             <h3 class="mt32">Mahsulotlar Ro'yxati</h3>
                             <table class="table table-sm">

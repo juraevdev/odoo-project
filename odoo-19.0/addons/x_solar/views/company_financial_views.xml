@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- Company Financial Tree View -->
     <record id="view_company_financial_tree" model="ir.ui.view">
         <field name="name">x_solar.company.financial.tree</field>
         <field name="model">x_solar.company.financial</field>
@@ -25,7 +24,6 @@
         </field>
     </record>
     
-    <!-- Company Financial Form View -->
     <record id="view_company_financial_form" model="ir.ui.view">
         <field name="name">x_solar.company.financial.form</field>
         <field name="model">x_solar.company.financial</field>
@@ -59,7 +57,6 @@
                         </group>
                     </group>
                     
-                    <!-- Daromadlar va Xarajatlar -->
                     <group string="Daromad va Xarajat">
                         <group>
                             <field name="total_income" widget="monetary" readonly="1"/>
@@ -73,7 +70,6 @@
                         </group>
                     </group>
                     
-                    <!-- Qarzlar -->
                     <group string="Qarzlar va Qarzdorlar">
                         <group>
                             <field name="total_debt" widget="monetary"/>
@@ -87,7 +83,6 @@
                         </group>
                     </group>
                     
-                    <!-- Vizual ko'rsatkichlar -->
                     <div class="row mt32">
                         <div class="col-12">
                             <h3>Moliyaviy ko'rsatkichlar</h3>
@@ -135,7 +130,6 @@
         </field>
     </record>
     
-    <!-- Company Financial Kanban View -->
     <record id="view_company_financial_kanban" model="ir.ui.view">
         <field name="name">x_solar.company.financial.kanban</field>
         <field name="model">x_solar.company.financial</field>
@@ -167,7 +161,6 @@
         </field>
     </record>
     
-    <!-- Company Financial Action -->
     <record id="action_company_financial" model="ir.actions.act_window">
         <field name="name">Moliyaviy Holat</field>
         <field name="res_model">x_solar.company.financial</field>

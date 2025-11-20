@@ -1,20 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- Main Menu -->
     <menuitem id="menu_xsolar_root"
               name="X-Solar"
               sequence="5"
               web_icon="x_solar,static/description/icon.png"/>
     
-    <!-- Dashboard ni o'chiramiz -->
-    <!-- <menuitem id="menu_xsolar_dashboard"
-              name="Dashboard"
-              parent="menu_xsolar_root"
-              action="action_xsolar_dashboard"
-              sequence="1"/> -->
-    
-    <!-- Sales -->
     <menuitem id="menu_xsolar_sales"
               name="Savdo"
               parent="menu_xsolar_root"
@@ -38,7 +29,6 @@
               action="base.action_partner_form"
               sequence="3"/>
     
-    <!-- Projects -->
     <menuitem id="menu_xsolar_projects"
               name="Loyihalar"
               parent="menu_xsolar_root"
@@ -56,7 +46,6 @@
               action="action_xsolar_task"
               sequence="2"/>
     
-    <!-- Expenses -->
     <menuitem id="menu_xsolar_expenses"
               name="Xarajatlar"
               parent="menu_xsolar_root"
@@ -81,7 +70,6 @@
               action="action_expense_category"
               sequence="3"/>
     
-    <!-- Financial Status -->
     <menuitem id="menu_xsolar_financial"
               name="Moliyaviy Holat"
               parent="menu_xsolar_root"
@@ -99,7 +87,6 @@
               action="account.action_account_form"
               sequence="2"/>
     
-    <!-- CRM -->
     <menuitem id="menu_xsolar_crm"
               name="CRM"
               parent="menu_xsolar_root"
@@ -111,7 +98,6 @@
               action="crm.crm_lead_all_leads"
               sequence="1"/>
     
-    <!-- Configuration -->
     <menuitem id="menu_xsolar_config"
               name="Sozlamalar"
               parent="menu_xsolar_root"

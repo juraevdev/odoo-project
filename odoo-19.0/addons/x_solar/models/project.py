@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
@@ -38,7 +36,6 @@ class ProjectProject(models.Model):
     
     active = fields.Boolean(string='Faol', default=True)
     
-    # Kontrakt ma'lumotlari
     contract_amount = fields.Monetary(
         string='Kontrakt summasi',
         currency_field='currency_id',
@@ -58,7 +55,6 @@ class ProjectProject(models.Model):
         default=lambda self: self.env.company.currency_id
     )
     
-    # Xarajatlar
     total_product_cost = fields.Monetary(
         string='Mahsulotlar xarajati',
         compute='_compute_costs',
@@ -80,7 +76,6 @@ class ProjectProject(models.Model):
         currency_field='currency_id'
     )
     
-    # Foyda hisoblash
     profit_amount = fields.Monetary(
         string='Foyda',
         compute='_compute_profit',
@@ -94,7 +89,6 @@ class ProjectProject(models.Model):
         store=True
     )
     
-    # Loyiha holati
     state = fields.Selection([
         ('draft', 'Qoralama'),
         ('confirm', 'Tasdiqlangan'),
@@ -103,7 +97,6 @@ class ProjectProject(models.Model):
         ('cancel', 'Bekor qilingan'),
     ], string='Holat', default='draft', tracking=True)
     
-    # Vazifalar
     task_ids = fields.One2many(
         'x_solar.task',
         'project_id',
@@ -130,7 +123,6 @@ class ProjectProject(models.Model):
     
     @api.depends('sale_order_id', 'sale_order_id.order_line', 'sale_order_id.order_line.purchase_price')
     def _compute_costs(self):
-        """Mahsulotlar xarajatini hisoblash"""
         for project in self:
             product_cost = 0.0
             if project.sale_order_id:
@@ -139,7 +131,6 @@ class ProjectProject(models.Model):
             
             project.total_product_cost = product_cost
             
-            # Boshqa xarajatlarni hr.expense dan olish
             expenses = self.env['hr.expense'].search([
                 ('x_project_id', '=', project.id),
                 ('state', '=', 'done')
@@ -150,7 +141,6 @@ class ProjectProject(models.Model):
     
     @api.depends('contract_amount', 'total_cost')
     def _compute_profit(self):
-        """Foyda va foyda foizini hisoblash"""
         for project in self:
             project.profit_amount = project.contract_amount - project.total_cost
             
@@ -161,13 +151,11 @@ class ProjectProject(models.Model):
     
     @api.constrains('contract_amount')
     def _check_contract_amount(self):
-        """Kontrakt summasi manfiy bo'lmasligi kerak"""
         for project in self:
             if project.contract_amount < 0:
                 raise ValidationError('Kontrakt summasi manfiy bo\'lishi mumkin emas!')
     
     def action_view_expenses(self):
-        """Loyihaga tegishli xarajatlarni ko'rish"""
         self.ensure_one()
         return {
             'name': 'Loyiha xarajatlari',
@@ -179,7 +167,6 @@ class ProjectProject(models.Model):
         }
     
     def action_view_tasks(self):
-        """Loyiha vazifalarini ko'rish"""
         self.ensure_one()
         return {
             'name': 'Loyiha vazifalari',
@@ -191,23 +178,18 @@ class ProjectProject(models.Model):
         }
     
     def action_confirm(self):
-        """Loyihani tasdiqlash"""
         self.write({'state': 'confirm'})
     
     def action_start(self):
-        """Loyihani boshlash"""
         self.write({'state': 'in_progress'})
     
     def action_done(self):
-        """Loyihani tugatish"""
         self.write({'state': 'done'})
     
     def action_cancel(self):
-        """Loyihani bekor qilish"""
         self.write({'state': 'cancel'})
     
     def action_draft(self):
-        """Loyihani qoralamaga qaytarish"""
         self.write({'state': 'draft'})
 
 
@@ -260,7 +242,6 @@ class ProjectTask(models.Model):
     
     active = fields.Boolean(string='Faol', default=True)
     
-    # Fayllar va fotolar uchun
     attachment_count = fields.Integer(
         string='Fayllar soni',
         compute='_compute_attachment_count'
@@ -273,7 +254,6 @@ class ProjectTask(models.Model):
     )
     
     def _compute_attachment_count(self):
-        """Biriktirilgan fayllar sonini hisoblash"""
         for task in self:
             task.attachment_count = self.env['ir.attachment'].search_count([
                 ('res_model', '=', 'x_solar.task'),
@@ -281,7 +261,6 @@ class ProjectTask(models.Model):
             ])
     
     def action_view_attachments(self):
-        """Fayllarni ko'rish"""
         self.ensure_one()
         return {
             'name': 'Fayllar va fotolar',
@@ -296,13 +275,10 @@ class ProjectTask(models.Model):
         }
     
     def action_start(self):
-        """Vazifani boshlash"""
         self.write({'state': 'in_progress'})
     
     def action_done(self):
-        """Vazifani tugatish"""
         self.write({'state': 'done'})
     
     def action_cancel(self):
-        """Vazifani bekor qilish"""
         self.write({'state': 'cancel'})
