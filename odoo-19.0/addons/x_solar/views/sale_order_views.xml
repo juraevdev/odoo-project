@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Sale Order Form View -->
+    <record id="view_order_form_inherit_xsolar" model="ir.ui.view">
+        <field name="name">sale.order.form.xsolar</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Loyiha yaratish tugmasi -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_create_project" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-tasks"
+                        string="Loyiha"
+                        invisible="state not in ['sale', 'done']"/>
+            </xpath>
+            
+            <!-- Foyda ma'lumotlari -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="project_id" readonly="1" options="{'no_create': True}"/>
+            </xpath>
+            
+            <!-- Foyda ko'rsatkichlari -->
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Foyda tahlili" name="profit_analysis">
+                    <group>
+                        <group string="Umumiy ko'rsatkichlar">
+                            <field name="amount_total" widget="monetary" readonly="1"/>
+                            <field name="total_profit" widget="monetary"
+                                   decoration-success="total_profit &gt; 0"
+                                   decoration-danger="total_profit &lt; 0"/>
+                            <field name="profit_percentage" widget="percentage"
+                                   decoration-success="profit_percentage &gt; 20"
+                                   decoration-warning="profit_percentage &gt; 10 and profit_percentage &lt;= 20"
+                                   decoration-danger="profit_percentage &lt;= 10"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            
+            <!-- Add profit fields to order lines inline in the sale order form -->
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="after">
+                <field name="purchase_price" optional="show"/>
+                <field name="line_profit" widget="monetary" optional="show"
+                       decoration-success="line_profit &gt; 0"
+                       decoration-danger="line_profit &lt; 0"/>
+                <field name="line_profit_percentage" widget="percentage" optional="hide"/>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- Sale Order Line List View (if opened separately) -->
+    <record id="view_order_line_tree_inherit_xsolar" model="ir.ui.view">
+        <field name="name">sale.order.line.list.xsolar</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.view_order_line_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add fields at the end of the tree -->
+            <xpath expr="//list" position="inside">
+                <field name="purchase_price" optional="show"/>
+                <field name="line_profit" widget="monetary" optional="show"
+                       decoration-success="line_profit &gt; 0"
+                       decoration-danger="line_profit &lt; 0"/>
+                <field name="line_profit_percentage" widget="percentage" optional="hide"/>
+            </xpath>
+            
+        </field>
+    </record>
+    
+</odoo>

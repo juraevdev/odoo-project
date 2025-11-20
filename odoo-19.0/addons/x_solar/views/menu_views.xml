@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Main Menu -->
+    <menuitem id="menu_xsolar_root"
+              name="X-Solar"
+              sequence="5"
+              web_icon="x_solar,static/description/icon.png"/>
+    
+    <!-- Dashboard ni o'chiramiz -->
+    <!-- <menuitem id="menu_xsolar_dashboard"
+              name="Dashboard"
+              parent="menu_xsolar_root"
+              action="action_xsolar_dashboard"
+              sequence="1"/> -->
+    
+    <!-- Sales -->
+    <menuitem id="menu_xsolar_sales"
+              name="Savdo"
+              parent="menu_xsolar_root"
+              sequence="10"/>
+    
+    <menuitem id="menu_xsolar_quotations"
+              name="Takliflar"
+              parent="menu_xsolar_sales"
+              action="sale.action_quotations_with_onboarding"
+              sequence="1"/>
+    
+    <menuitem id="menu_xsolar_orders"
+              name="Buyurtmalar"
+              parent="menu_xsolar_sales"
+              action="sale.action_orders"
+              sequence="2"/>
+    
+    <menuitem id="menu_xsolar_customers"
+              name="Mijozlar"
+              parent="menu_xsolar_sales"
+              action="base.action_partner_form"
+              sequence="3"/>
+    
+    <!-- Projects -->
+    <menuitem id="menu_xsolar_projects"
+              name="Loyihalar"
+              parent="menu_xsolar_root"
+              sequence="20"/>
+    
+    <menuitem id="menu_xsolar_all_projects"
+              name="Barcha loyihalar"
+              parent="menu_xsolar_projects"
+              action="action_xsolar_project"
+              sequence="1"/>
+    
+    <menuitem id="menu_xsolar_tasks"
+              name="Vazifalar"
+              parent="menu_xsolar_projects"
+              action="action_xsolar_task"
+              sequence="2"/>
+    
+    <!-- Expenses -->
+    <menuitem id="menu_xsolar_expenses"
+              name="Xarajatlar"
+              parent="menu_xsolar_root"
+              sequence="30"/>
+    
+    <menuitem id="menu_xsolar_all_expenses"
+          name="Barcha xarajatlar"
+          parent="menu_xsolar_expenses"
+          action="hr_expense.hr_expense_actions_all"
+          sequence="2"/>
+
+    
+    <menuitem id="menu_xsolar_all_expenses"
+              name="Barcha xarajatlar"
+              parent="menu_xsolar_expenses"
+              action="hr_expense.hr_expense_actions_all"
+              sequence="2"/>
+    
+    <menuitem id="menu_xsolar_expense_categories"
+              name="Kategoriyalar"
+              parent="menu_xsolar_expenses"
+              action="action_expense_category"
+              sequence="3"/>
+    
+    <!-- Financial Status -->
+    <menuitem id="menu_xsolar_financial"
+              name="Moliyaviy Holat"
+              parent="menu_xsolar_root"
+              sequence="40"/>
+    
+    <menuitem id="menu_xsolar_company_financial"
+              name="Kompaniya holati"
+              parent="menu_xsolar_financial"
+              action="action_company_financial"
+              sequence="1"/>
+    
+    <menuitem id="menu_xsolar_accounting"
+              name="Buxgalteriya hisobotlari"
+              parent="menu_xsolar_financial"
+              action="account.action_account_form"
+              sequence="2"/>
+    
+    <!-- CRM -->
+    <menuitem id="menu_xsolar_crm"
+              name="CRM"
+              parent="menu_xsolar_root"
+              sequence="50"/>
+    
+    <menuitem id="menu_xsolar_leads"
+              name="Leadlar"
+              parent="menu_xsolar_crm"
+              action="crm.crm_lead_all_leads"
+              sequence="1"/>
+    
+    <!-- Configuration -->
+    <menuitem id="menu_xsolar_config"
+              name="Sozlamalar"
+              parent="menu_xsolar_root"
+              sequence="100"
+              groups="base.group_system"/>
+    
+</odoo>

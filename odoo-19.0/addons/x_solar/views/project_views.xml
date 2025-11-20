@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- X-Solar Project List View -->
+    <record id="view_xsolar_project_tree" model="ir.ui.view">
+        <field name="name">x_solar.project.tree</field>
+        <field name="model">x_solar.project</field>
+        <field name="arch" type="xml">
+            <list string="Loyihalar">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="contract_amount" widget="monetary" optional="show"/>
+                <field name="total_cost" widget="monetary" optional="show"/>
+                <field name="profit_amount" widget="monetary" optional="show"
+                       decoration-success="profit_amount &gt; 0"
+                       decoration-danger="profit_amount &lt; 0"/>
+                <field name="profit_percentage" widget="percentage" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-info="state == 'confirm'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- X-Solar Project Form View -->
+    <record id="view_xsolar_project_form" model="ir.ui.view">
+        <field name="name">x_solar.project.form</field>
+        <field name="model">x_solar.project</field>
+        <field name="arch" type="xml">
+            <form string="Loyiha">
+                <header>
+                    <button name="action_confirm" string="Tasdiqlash" type="object" 
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_start" string="Boshlash" type="object" 
+                            invisible="state != 'confirm'" class="btn-primary"/>
+                    <button name="action_done" string="Tugatish" type="object" 
+                            invisible="state != 'in_progress'" class="btn-success"/>
+                    <button name="action_cancel" string="Bekor qilish" type="object" 
+                            invisible="state in ['done', 'cancel']"/>
+                    <button name="action_draft" string="Qoralamaga" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,confirm,in_progress,done"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Vazifalar"/>
+                        </button>
+                        <button name="action_view_expenses" type="object" class="oe_stat_button" icon="fa-money">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="total_expense" widget="monetary"/>
+                                </span>
+                                <span class="o_stat_text">Xarajatlar</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Arxivlangan" bg_color="text-bg-danger" 
+                            invisible="active"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Loyiha nomi"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id" options="{'no_create': True}"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Moliyaviy ma'lumotlar" name="financial">
+                            <group>
+                                <group string="Kontrakt">
+                                    <field name="contract_amount" widget="monetary"/>
+                                </group>
+                                <group string="Xarajatlar">
+                                    <field name="total_product_cost" widget="monetary" readonly="1"/>
+                                    <field name="total_expense" widget="monetary" readonly="1"/>
+                                    <field name="total_cost" widget="monetary" readonly="1"
+                                           decoration-danger="total_cost &gt; contract_amount"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Foyda">
+                                    <field name="profit_amount" widget="monetary" readonly="1"
+                                           decoration-success="profit_amount &gt; 0"
+                                           decoration-danger="profit_amount &lt; 0"/>
+                                    <field name="profit_percentage" widget="percentage" readonly="1"
+                                           decoration-success="profit_percentage &gt; 20"
+                                           decoration-warning="profit_percentage &gt; 10 and profit_percentage &lt;= 20"
+                                           decoration-danger="profit_percentage &lt;= 10"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Moliyaviy ko'rsatkichlar -->
+                            <div class="row mt16">
+                                <div class="col-lg-12">
+                                    <h4>Moliyaviy ko'rsatkichlar</h4>
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="alert alert-info">
+                                                <strong>Kontrakt:</strong>
+                                                <span class="float-end">
+                                                    <field name="contract_amount" widget="monetary" readonly="1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="alert alert-warning">
+                                                <strong>Xarajat:</strong>
+                                                <span class="float-end">
+                                                    <field name="total_cost" widget="monetary" readonly="1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="alert alert-success">
+                                                <strong>Foyda:</strong>
+                                                <span class="float-end">
+                                                    <field name="profit_amount" widget="monetary" readonly="1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                        
+                        <page string="Vazifalar" name="tasks">
+                            <field name="task_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="date_deadline"/>
+                                    <field name="priority" widget="priority"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        
+                        <page string="Tavsif" name="description">
+                            <field name="description" placeholder="Loyiha haqida qo'shimcha ma'lumot..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- X-Solar Task List View -->
+    <record id="view_xsolar_task_tree" model="ir.ui.view">
+        <field name="name">x_solar.task.tree</field>
+        <field name="model">x_solar.task</field>
+        <field name="arch" type="xml">
+            <list string="Vazifalar">
+                <field name="priority" widget="priority"/>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="date_deadline"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- X-Solar Task Form View -->
+    <record id="view_xsolar_task_form" model="ir.ui.view">
+        <field name="name">x_solar.task.form</field>
+        <field name="model">x_solar.task</field>
+        <field name="arch" type="xml">
+            <form string="Vazifa">
+                <header>
+                    <button name="action_start" string="Boshlash" type="object" 
+                            invisible="state != 'todo'" class="btn-primary"/>
+                    <button name="action_done" string="Bajarildi" type="object" 
+                            invisible="state != 'in_progress'" class="btn-success"/>
+                    <button name="action_cancel" string="Bekor qilish" type="object" 
+                            invisible="state in ['done', 'cancel']"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="todo,in_progress,done"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Fayllar"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Vazifa nomi"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="project_id" options="{'no_create': True}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="date_deadline"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Tavsif" name="description">
+                            <field name="description" placeholder="Vazifa haqida batafsil ma'lumot..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Actions -->
+    <record id="action_xsolar_project" model="ir.actions.act_window">
+        <field name="name">Loyihalar</field>
+        <field name="res_model">x_solar.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yangi loyiha yaratish
+            </p>
+        </field>
+    </record>
+    
+    <record id="action_xsolar_task" model="ir.actions.act_window">
+        <field name="name">Vazifalar</field>
+        <field name="res_model">x_solar.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yangi vazifa yaratish
+            </p>
+        </field>
+    </record>
+    
+</odoo>

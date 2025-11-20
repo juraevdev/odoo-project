@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Company Financial Tree View -->
+    <record id="view_company_financial_tree" model="ir.ui.view">
+        <field name="name">x_solar.company.financial.tree</field>
+        <field name="model">x_solar.company.financial</field>
+        <field name="arch" type="xml">
+            <list string="Moliyaviy Holat">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="period_type"/>
+                <field name="total_income" widget="monetary" sum="Jami tushum"/>
+                <field name="total_expense" widget="monetary" sum="Jami xarajat"/>
+                <field name="current_status" widget="monetary"
+                       decoration-success="current_status &gt; 0"
+                       decoration-danger="current_status &lt; 0"/>
+                <field name="total_debt" widget="monetary"/>
+                <field name="total_receivable" widget="monetary"/>
+                <field name="overall_status" widget="monetary"
+                       decoration-success="overall_status &gt; 0"
+                       decoration-danger="overall_status &lt; 0"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Company Financial Form View -->
+    <record id="view_company_financial_form" model="ir.ui.view">
+        <field name="name">x_solar.company.financial.form</field>
+        <field name="model">x_solar.company.financial</field>
+        <field name="arch" type="xml">
+            <form string="Moliyaviy Holat">
+                <header>
+                    <button name="action_view_sale_orders" 
+                            string="Savdo buyurtmalar" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button name="action_view_expenses" 
+                            string="Xarajatlar" 
+                            type="object" 
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="period_type"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Daromadlar va Xarajatlar -->
+                    <group string="Daromad va Xarajat">
+                        <group>
+                            <field name="total_income" widget="monetary" readonly="1"/>
+                            <field name="total_expense" widget="monetary" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="current_status" widget="monetary" readonly="1"
+                                   class="oe_read_only"
+                                   decoration-success="current_status &gt; 0"
+                                   decoration-danger="current_status &lt; 0"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Qarzlar -->
+                    <group string="Qarzlar va Qarzdorlar">
+                        <group>
+                            <field name="total_debt" widget="monetary"/>
+                            <field name="total_receivable" widget="monetary" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="overall_status" widget="monetary" readonly="1"
+                                   class="oe_read_only"
+                                   decoration-success="overall_status &gt; 0"
+                                   decoration-danger="overall_status &lt; 0"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Vizual ko'rsatkichlar -->
+                    <div class="row mt32">
+                        <div class="col-12">
+                            <h3>Moliyaviy ko'rsatkichlar</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header">Joriy oy holati</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <field name="current_status" widget="monetary" readonly="1"
+                                               decoration-success="current_status &gt; 0"
+                                               decoration-danger="current_status &lt; 0"/>
+                                    </h5>
+                                    <p class="card-text">
+                                        Tushum: <field name="total_income" widget="monetary" readonly="1"/><br/>
+                                        Xarajat: <field name="total_expense" widget="monetary" readonly="1"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header">Umumiy holat</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <field name="overall_status" widget="monetary" readonly="1"
+                                               decoration-success="overall_status &gt; 0"
+                                               decoration-danger="overall_status &lt; 0"/>
+                                    </h5>
+                                    <p class="card-text">
+                                        Qarzlar: <field name="total_debt" widget="monetary" readonly="1"/><br/>
+                                        Qarzdorlar: <field name="total_receivable" widget="monetary" readonly="1"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Company Financial Kanban View -->
+    <record id="view_company_financial_kanban" model="ir.ui.view">
+        <field name="name">x_solar.company.financial.kanban</field>
+        <field name="model">x_solar.company.financial</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="current_status"/>
+                <field name="overall_status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_content">
+                            <div class="o_kanban_record_top">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="date"/>
+                                <div>
+                                    Joriy: <field name="current_status" widget="monetary"/>
+                                </div>
+                                <div>
+                                    Umumiy: <field name="overall_status" widget="monetary"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Company Financial Action -->
+    <record id="action_company_financial" model="ir.actions.act_window">
+        <field name="name">Moliyaviy Holat</field>
+        <field name="res_model">x_solar.company.financial</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Moliyaviy holat yozuvi yaratish
+            </p>
+            <p>
+                Oylik yoki yillik moliyaviy holatni kuzatish uchun yangi yozuv yarating.
+            </p>
+        </field>
+    </record>
+    
+</odoo>
